@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pointa: Logistics SaaS Landing Page Template
 
-## Getting Started
+A landing page for a fleet and load-planning product. The product mockups (dashboard, vehicle selector, axle load, cargo sections, blueprint) are built in HTML and CSS rather than screenshots, so they stay sharp at every size and are easy to edit.
 
-First, run the development server:
+Built with **Next.js 16 (App Router), React 19, Tailwind CSS v4, GSAP, Motion and Lenis**.
+
+## Features
+
+- Line-by-line heading reveals and a pinned, scroll-scrubbed load-planning section
+- Live product mockups in code: dashboard, vehicle selector, axle load gauge, cargo sections and blueprint
+- Animated counters, a logo marquee and a testimonial slider
+- An FAQ accordion and hover effects built with Motion
+- Buttons with a text-roll hover effect
+- A navbar that hides on scroll down and shows on scroll up
+- Smooth scrolling with Lenis, synced to ScrollTrigger
+- Optimized images through `next/image` and fonts through `next/font`
+- Respects `prefers-reduced-motion`
+
+## Sections
+
+Hero → About → Core Features → Load Planning → Platform → Use Cases → FAQ → Testimonials → CTA → Footer
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router) + TypeScript |
+| Styling | Tailwind CSS v4 |
+| Animation | GSAP 3 + ScrollTrigger, Motion |
+| Smooth scroll | Lenis |
+| Icons | lucide-react |
+| Fonts | Inter Tight (headings), Inter (body) |
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the build
+npm run lint     # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Customize
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **All copy and data:** `lib/content.ts`
+- **Image paths:** `lib/assets.ts`
+- **Colours and global styles:** `app/globals.css`
+- **Sections:** `components/sections/`
+- **Product mockups:** `components/mockups/`
+- **Shared UI** (Button, Counter, Reveal, SplitHeading, SectionCard): `components/ui/`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/                     layout, page, global styles
+components/layout/       Navbar, Footer, SmoothScroll
+components/sections/     Hero, About, CoreFeatures, LoadPlanning, ...
+components/mockups/      HTML/CSS product mockups
+components/ui/           reusable pieces
+lib/                     content, assets, GSAP setup
+public/images/           trucks, containers, photos, avatars
+```

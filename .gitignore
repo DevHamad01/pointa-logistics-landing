@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal notes, raw image sources and generated agent files (not part of the template)
+PLAN.md
+AGENTS.md
+/assets-source/
